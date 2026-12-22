@@ -8,6 +8,10 @@ namespace Task_24
     {
         private decimal _balance;
 
+        public BankAccount(decimal value) => _balance = value;
+
+        public BankAccount() => _balance = 0;
+
         public void Deposit(decimal value)
         {
             if (value < 0)
@@ -26,9 +30,6 @@ namespace Task_24
 
             _balance -= value;
         }
-        public decimal GetBalance()
-        {
-            return _balance;
-        }
+        public decimal GetBalance() => _balance;
     }
 }
