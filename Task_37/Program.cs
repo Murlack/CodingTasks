@@ -15,21 +15,25 @@
                 new Electronics(12000, "Стиральная Машинка"), 
                 new Electronics(1500, "Зарядник")
             };
-            User[] premiumUsers = { 
+            User[] Users = { 
                 new PremiumUser("ANTONmozgoeb"),
                 new PremiumUser("ZOmb"),
                 new RegularUser("Taburetka"),
                 new RegularUser("Tapochka")
             };
 
-            PriceMonitor<Electronics> priceMonitor = new PriceMonitor<Electronics>();
+            PriceMonitor<Electronics> priceMonitor0 = new PriceMonitor<Electronics>();
+            PriceMonitor<Electronics> priceMonitor1 = new PriceMonitor<Electronics>();
 
-            foreach (var item in premiumUsers)
+            foreach (var item in Users)
             {
-                priceMonitor.PriceChanged += item.PriceChange;
+                priceMonitor0.PriceChanged += item.PriceChange;
             }
+            priceMonitor1.PriceChanged += Users[0].PriceChange;
+            priceMonitor1.PriceChanged += Users[1].PriceChange;
 
-            priceMonitor.PriceChange(electronics[0], 15000);
+            priceMonitor0.PriceChange(electronics[0], 15000);
+            priceMonitor1.PriceChange(electronics[1], 15000);
 
         }
     }
